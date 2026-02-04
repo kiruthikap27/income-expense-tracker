@@ -26,6 +26,9 @@ body {
     linear-gradient(0deg, rgb(33, 33, 33), rgb(33, 33, 33));
 }
 
+.tab-pane {
+  width: 100%;
+}
 .tracker-title {
   color: white;
   font-weight: 700;
@@ -49,8 +52,10 @@ body {
       transparent 17px
     ),
     linear-gradient(0deg, rgb(33, 33, 33), rgb(33, 33, 33));
-  height: 40rem;
-  /* box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); */
+  height: auto;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
   backdrop-filter: blur(8.5px);
   -webkit-backdrop-filter: blur(8.5px);
   border-radius: 10px;
@@ -58,11 +63,12 @@ body {
 }
 .tracker-balance-section,
 .transaction-history-section {
-  width: 60%;
+  width: 100%;
+  max-width: 760px;
   margin: 0 auto;
   font-weight: 200;
   font-size: 1rem;
-  border: 1px solid black;
+  border: 1px solid transparent;
   background-image: repeating-linear-gradient(
       90deg,
       rgba(0, 0, 0, 0.09),
@@ -99,11 +105,12 @@ body {
 
 .transaction-history-tab-content {
   margin: 0 auto;
-  width: 60%;
-  height: 40%;
-  overflow: scroll;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  overflow: auto;
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
 }
 
 .transaction-history-tab-content .card {
@@ -112,8 +119,12 @@ body {
   border: none;
   font-size: 1rem;
   border: 1px solid blueviolet;
-  width: 38rem;
-  margin-top: 0.5rem;
+  width: 90%;
+  max-width: 720px;
+  margin: 0.75rem auto;
+  padding: 1rem;
+  box-sizing: border-box;
+  border-radius: 8px;
 }
 
 .modal-content {
@@ -123,4 +134,118 @@ body {
     rgb(104, 100, 218) 33%,
     rgb(35, 219, 162) 100%
   );
+}
+
+/* Responsive media queries */
+
+/* Large desktops -> slightly reduce fixed widths */
+@media (max-width: 1200px) {
+  .tab-pane {
+    width: 90%;
+  }
+  .tracker-card-section {
+    width: 90%;
+    height: auto;
+    padding: 1.5rem;
+  }
+  .tracker-balance-section,
+  .transaction-history-section,
+  .transaction-history-tab-content {
+    width: 90%;
+  }
+  .transaction-history-tab-content .card {
+    width: 30rem;
+  }
+}
+
+/* Tablet and small laptops */
+@media (max-width: 768px) {
+  body {
+    font-size: 1rem;
+    padding: 8px;
+  }
+  .tracker-card-section {
+    width: 95%;
+    height: auto;
+    padding: 1rem;
+  }
+  .tracker-balance-section,
+  .transaction-history-section,
+  .transaction-history-tab-content {
+    width: 95%;
+  }
+  .transaction-history-tab-content {
+    height: auto;
+    overflow: visible;
+  }
+  .transaction-history-section-tabs .nav-link {
+    width: auto;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.95rem;
+  }
+  .transaction-history-tab-content .card {
+    width: 28rem;
+    box-sizing: border-box;
+    margin-left: 0;
+  }
+  .add-section {
+    width: 95%;
+  }
+  .add-section .btn {
+    width: 100%;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  body {
+    font-size: 0.9rem;
+    padding: 6px;
+  }
+  .tracker-title {
+    font-size: 1rem;
+    text-align: center;
+  }
+  .tracker-card-section {
+    width: 98%;
+    padding: 0.75rem;
+  }
+  .tracker-balance-section,
+  .transaction-history-section,
+  .transaction-history-tab-content {
+    width: 98%;
+  }
+  .transaction-history-section-tabs {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+  }
+  .transaction-history-section-tabs .nav-link {
+    white-space: nowrap;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+  }
+  .transaction-history-tab-content .card {
+    width: 25rem;
+    margin: 0.5rem 0;
+  }
+  /* Make modals nearly full-screen on mobile */
+  .modal-dialog {
+    max-width: 100%;
+    margin: 0.5rem;
+  }
+  .modal-content {
+    border-radius: 6px;
+  }
+  .modal-body .form-select,
+  .modal-body .form-control,
+  .modal-body textarea {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .transaction-history-tab-content .card {
+    word-break: break-word;
+  }
 }
