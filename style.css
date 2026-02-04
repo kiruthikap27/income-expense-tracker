@@ -1,0 +1,126 @@
+body {
+  width: 100%;
+  height: 100vh;
+
+  font-family: "poppins", sans-serif;
+  font-weight: 400;
+  font-size: 1.75rem;
+
+  /* margin: 30px; */
+  padding: 10px;
+  background-image: linear-gradient(45deg, rgb(33, 33, 33) 0%, transparent 73%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(127, 127, 127, 0.1) 0px,
+      rgba(127, 127, 127, 0.1) 1px,
+      transparent 1px,
+      transparent 17px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(127, 127, 127, 0.1) 0px,
+      rgba(127, 127, 127, 0.1) 1px,
+      transparent 1px,
+      transparent 17px
+    ),
+    linear-gradient(0deg, rgb(33, 33, 33), rgb(33, 33, 33));
+}
+
+.tracker-title {
+  color: white;
+  font-weight: 700;
+  font-size: large;
+}
+
+.tracker-card-section {
+  background-image: linear-gradient(45deg, rgb(33, 33, 33) 0%, transparent 73%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(127, 127, 127, 0.1) 0px,
+      rgba(127, 127, 127, 0.1) 1px,
+      transparent 1px,
+      transparent 17px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(127, 127, 127, 0.1) 0px,
+      rgba(127, 127, 127, 0.1) 1px,
+      transparent 1px,
+      transparent 17px
+    ),
+    linear-gradient(0deg, rgb(33, 33, 33), rgb(33, 33, 33));
+  height: 40rem;
+  /* box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); */
+  backdrop-filter: blur(8.5px);
+  -webkit-backdrop-filter: blur(8.5px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.tracker-balance-section,
+.transaction-history-section {
+  width: 60%;
+  margin: 0 auto;
+  font-weight: 200;
+  font-size: 1rem;
+  border: 1px solid black;
+  background-image: repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.09),
+      rgba(0, 0, 0, 0.02),
+      rgba(0, 0, 0, 0.09),
+      rgba(0, 0, 0, 0.08),
+      rgba(0, 0, 0, 0.02),
+      rgba(0, 0, 0, 0.07),
+      rgba(0, 0, 0, 0.08),
+      transparent,
+      rgba(0, 0, 0, 0.08),
+      rgba(0, 0, 0, 0.08),
+      rgba(0, 0, 0, 0.01),
+      rgba(0, 0, 0, 0.03),
+      rgba(0, 0, 0, 0.06) 3px
+    ),
+    linear-gradient(135deg, rgb(2, 229, 227), rgb(83, 0, 141));
+}
+
+.transaction-history-section-tabs .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.transaction-history-section-tabs .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.transaction-history-section-tabs .nav-link {
+  font-weight: 600;
+  width: 8rem;
+}
+
+.transaction-history-tab-content {
+  margin: 0 auto;
+  width: 60%;
+  height: 40%;
+  overflow: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.transaction-history-tab-content .card {
+  background-color: transparent;
+  color: white;
+  border: none;
+  font-size: 1rem;
+  border: 1px solid blueviolet;
+  width: 38rem;
+  margin-top: 0.5rem;
+}
+
+.modal-content {
+  background-image: linear-gradient(
+    90deg,
+    rgb(79, 30, 218) 0%,
+    rgb(104, 100, 218) 33%,
+    rgb(35, 219, 162) 100%
+  );
+}
